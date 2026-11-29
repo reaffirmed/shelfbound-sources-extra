@@ -1,0 +1,21 @@
+[
+  {
+    "id": 102, "minNumber": 2, "maxNumber": 2, "name": "2", "pages": 40, "pagesRead": 0,
+    "chapters": [{ "id": 1002, "range": "-100000", "minNumber": -100000, "title": "", "titleName": "", "pages": 40, "pagesRead": 10, "isSpecial": false, "volumeId": 102, "releaseDate": "0001-01-01T00:00:00", "created": "2026-02-01T00:00:00" }]
+  },
+  {
+    "id": 101, "minNumber": 1, "maxNumber": 1, "name": "1", "pages": 40, "pagesRead": 40,
+    "chapters": [{ "id": 1001, "range": "-100000", "minNumber": -100000, "title": "", "titleName": "Arrival", "pages": 40, "pagesRead": 40, "isSpecial": false, "volumeId": 101, "releaseDate": "2024-04-01T00:00:00", "created": "2026-01-01T00:00:00" }]
+  },
+  {
+    "id": 100, "minNumber": -100000, "maxNumber": -100000, "name": "-100000", "pages": 40, "pagesRead": 0,
+    "chapters": [
+      { "id": 1012, "range": "12", "minNumber": 12, "title": "12", "titleName": "", "pages": 20, "pagesRead": 0, "isSpecial": false, "volumeId": 100, "created": "2026-03-02T00:00:00" },
+      { "id": 1011, "range": "11", "minNumber": 11, "title": "11", "titleName": "Storm", "pages": 20, "pagesRead": 0, "isSpecial": false, "volumeId": 100, "created": "2026-03-01T00:00:00" }
+    ]
+  },
+  {
+    "id": 199, "minNumber": 100000, "maxNumber": 100000, "name": "100000", "pages": 5, "pagesRead": 0,
+    "chapters": [{ "id": 1099, "range": "Artbook", "minNumber": 100000, "title": "Artbook", "titleName": "", "pages": 5, "pagesRead": 0, "isSpecial": true, "volumeId": 199 }]
+  }
+]

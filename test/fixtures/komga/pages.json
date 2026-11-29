@@ -1,0 +1,5 @@
+[
+  { "number": 1, "fileName": "001.jpg", "mediaType": "image/jpeg", "width": 1200, "height": 1800 },
+  { "number": 2, "fileName": "002.webp", "mediaType": "image/webp", "width": 1200, "height": 1800 },
+  { "number": 3, "fileName": "003.jp2", "mediaType": "image/jp2", "width": 1200, "height": 1800 }
+]

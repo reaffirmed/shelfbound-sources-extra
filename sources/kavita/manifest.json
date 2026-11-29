@@ -1,0 +1,20 @@
+{
+  "id": "io.github.reaffirmed.kavita",
+  "name": "Kavita",
+  "version": "1.0.0",
+  "kind": "images",
+  "format": "manga",
+  "languages": ["en"],
+  "contentRating": "safe",
+  "minAppVersion": "0.7.0",
+  "domains": [],
+  "capabilities": ["server", "progress", "filters", "listings"],
+  "server": {
+    "help": "Your Kavita server's address and your API key. In Kavita, open your user settings, then 3rd Party Clients, and copy the API key.",
+    "fields": [
+      { "id": "url", "label": "Address", "type": "url", "placeholder": "http://192.168.1.20:5000", "required": true },
+      { "id": "apiKey", "label": "API key", "type": "secret", "required": true }
+    ],
+    "imageQuery": { "apiKey": "{apiKey}" }
+  }
+}

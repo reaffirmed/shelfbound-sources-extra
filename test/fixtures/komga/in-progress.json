@@ -1,0 +1,8 @@
+{
+  "content": [
+    { "id": "B2", "seriesId": "0A1B2C3D4E5F6", "seriesTitle": "Hollow Tide", "name": "Hollow Tide v02" },
+    { "id": "B9", "seriesId": "0A1B2C3D4E5F6", "seriesTitle": "Hollow Tide", "name": "Hollow Tide v03" },
+    { "id": "C1", "seriesId": "0A1B2C3D4E5F7", "seriesTitle": "Starfall", "name": "Starfall 1" }
+  ],
+  "last": true
+}
