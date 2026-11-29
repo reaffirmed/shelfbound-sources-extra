@@ -1,0 +1,27 @@
+{
+  "content": [
+    {
+      "id": "B1", "seriesId": "0A1B2C3D4E5F6", "name": "Hollow Tide v01", "created": "2026-01-01T00:00:00Z", "deleted": false,
+      "media": { "status": "READY", "mediaType": "application/zip", "pagesCount": 3, "mediaProfile": "DIVINA" },
+      "metadata": { "title": "Volume 1", "number": "1", "numberSort": 1, "releaseDate": "2024-04-01" },
+      "readProgress": { "page": 3, "completed": true }
+    },
+    {
+      "id": "B2", "seriesId": "0A1B2C3D4E5F6", "name": "Hollow Tide v02", "created": "2026-02-01T00:00:00Z", "deleted": false,
+      "media": { "status": "READY", "mediaType": "application/zip", "pagesCount": 40, "mediaProfile": "DIVINA" },
+      "metadata": { "title": "Volume 2", "number": "2", "numberSort": 2 },
+      "readProgress": { "page": 12, "completed": false }
+    },
+    {
+      "id": "B3", "seriesId": "0A1B2C3D4E5F6", "name": "Extras", "created": "2026-03-01T00:00:00Z", "deleted": false,
+      "media": { "status": "READY", "mediaType": "application/epub+zip", "pagesCount": 0, "mediaProfile": "EPUB" },
+      "metadata": { "title": "", "number": "2.5", "numberSort": 2.5 },
+      "readProgress": null
+    },
+    {
+      "id": "B4", "seriesId": "0A1B2C3D4E5F6", "name": "Gone", "deleted": true,
+      "media": { "mediaProfile": "DIVINA" }, "metadata": { "title": "Gone", "numberSort": 3 }
+    }
+  ],
+  "last": true
+}

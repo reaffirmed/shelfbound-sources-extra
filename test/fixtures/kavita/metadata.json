@@ -1,0 +1,6 @@
+{
+  "id": 5, "seriesId": 11, "summary": "A lighthouse keeper's daughter.\nShe hears the sea.",
+  "genres": [{ "id": 1, "title": "Drama" }], "tags": [{ "id": 2, "title": "Sea" }],
+  "writers": [{ "id": 3, "name": "R. Vale" }], "publishers": [{ "id": 4, "name": "Northlight" }],
+  "publicationStatus": 2, "language": "en", "releaseYear": 2024, "totalCount": 5, "maxCount": 5
+}

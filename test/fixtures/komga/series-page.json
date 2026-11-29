@@ -1,0 +1,41 @@
+{
+  "content": [
+    {
+      "id": "0A1B2C3D4E5F6",
+      "libraryId": "LIB1",
+      "name": "hollow_tide",
+      "booksCount": 3,
+      "deleted": false,
+      "lastModified": "2026-10-02T09:30:00Z",
+      "metadata": {
+        "status": "ONGOING",
+        "title": "Hollow Tide",
+        "titleSort": "Hollow Tide",
+        "summary": "A lighthouse keeper's daughter.\n\nShe hears the sea.",
+        "readingDirection": "RIGHT_TO_LEFT",
+        "publisher": "Northlight",
+        "language": "en",
+        "genres": ["Drama", "Mystery"],
+        "tags": ["sea"],
+        "totalBookCount": 10
+      },
+      "booksMetadata": {
+        "authors": [{ "name": "R. Vale", "role": "writer" }, { "name": "M. Oke", "role": "penciller" }],
+        "releaseDate": "2024-04-01",
+        "summary": ""
+      }
+    },
+    {
+      "id": "0A1B2C3D4E5F7",
+      "libraryId": "LIB2",
+      "name": "Starfall",
+      "booksCount": 1,
+      "deleted": false,
+      "metadata": { "title": "", "readingDirection": "WEBTOON", "genres": [], "tags": [] },
+      "booksMetadata": { "authors": [{ "name": "Kim", "role": "penciller" }] }
+    }
+  ],
+  "last": false,
+  "number": 0,
+  "totalPages": 3
+}

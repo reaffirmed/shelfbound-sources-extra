@@ -1,0 +1,20 @@
+{
+  "id": "io.github.reaffirmed.komga",
+  "name": "Komga",
+  "version": "1.0.0",
+  "kind": "images",
+  "format": "manga",
+  "languages": ["en"],
+  "contentRating": "safe",
+  "minAppVersion": "0.7.0",
+  "domains": [],
+  "capabilities": ["server", "progress", "filters", "listings"],
+  "server": {
+    "help": "Your Komga server's address and an API key. In Komga, open Account Settings, then API Keys, and create one. Needs Komga 1.20 or later.",
+    "fields": [
+      { "id": "url", "label": "Address", "type": "url", "placeholder": "http://192.168.1.20:25600", "required": true },
+      { "id": "apiKey", "label": "API key", "type": "secret", "required": true }
+    ],
+    "imageHeaders": { "X-API-Key": "{apiKey}" }
+  }
+}

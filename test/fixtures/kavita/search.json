@@ -1,0 +1,8 @@
+{
+  "libraries": [],
+  "series": [
+    { "seriesId": 11, "name": "Hollow Tide", "originalName": "Hollow Tide", "localizedName": "", "format": 1, "libraryName": "Manga", "libraryId": 1 },
+    { "seriesId": 12, "name": "Iron Harbor", "originalName": "Iron Harbor", "localizedName": "", "format": 1, "libraryName": "Comics", "libraryId": 2 }
+  ],
+  "collections": [], "readingLists": [], "persons": [], "genres": [], "tags": [], "files": [], "chapters": []
+}
