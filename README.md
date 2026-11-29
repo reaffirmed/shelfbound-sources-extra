@@ -68,14 +68,14 @@ address and key when the source is first opened (or from its row's menu, **Serve
 The source can reach only that address. Both need app 0.7 or later.
 
 Komga: every request carries `X-API-Key`, and the manifest's `imageHeaders` has the app add it to
-covers too. Series are works and books are chapters. Progress is sent with
+covers and pages too, so no saved link holds the key. Series are works and books are chapters. Progress is sent with
 `PATCH /api/v1/books/<id>/read-progress` as you read (the page, counted from 1) and when a chapter is
 marked read or unread; books Komga has as read come back marked read, and a book part-way through
 becomes the place to continue. EPUB books open in Komga's own reader.
 
 Kavita: the API key is traded for a token at `/api/Plugin/authenticate`, and signing in again happens
 by itself when the token expires. Image links take the key as `apiKey=`; the manifest's `imageQuery`
-has the app add it to covers when it loads them, so it isn't saved with the link. Whole volumes,
+has the app add it to covers and pages when it loads or downloads them, so it isn't saved with the link. Whole volumes,
 chapters outside a volume and specials are all chapters, in that order. Progress uses
 `/api/Reader/progress` and `mark-multiple-read`/`mark-multiple-unread`.
 

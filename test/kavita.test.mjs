@@ -140,7 +140,7 @@ test("chapters: volumes in order, then loose chapters, then specials, with progr
   assert.equal(chapters[1].publishedAt, "2026-02-01T00:00:00");
 });
 
-test("pages carry the key, since Kavita's image links take it in the address", async () => {
+test("page links leave the key out, for the app to add from imageQuery", async () => {
   const fetchImpl = fakeFetch(await routes([/\/api\/Reader\/chapter-info\?/, await fixture("chapter-info.json")]));
   const { call } = await loadSource(dir, { fetchImpl, settings: SETTINGS });
   const content = await call("getChapterContent", "11", "1011");
@@ -150,7 +150,8 @@ test("pages carry the key, since Kavita's image links take it in the address", a
   assert.equal(url.pathname, "/api/Reader/image");
   assert.equal(url.searchParams.get("chapterId"), "1011");
   assert.equal(url.searchParams.get("page"), "2");
-  assert.equal(url.searchParams.get("apiKey"), "key-9");
+  assert.equal(url.searchParams.get("apiKey"), null);
+  assert.ok(!JSON.stringify(content).includes("key-9"));
 });
 
 test("EPUB series open in Kavita's reader", async () => {

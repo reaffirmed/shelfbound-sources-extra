@@ -5,14 +5,14 @@
 //   browse     POST /api/Series/all-v2?PageNumber=…&PageSize=…  (a FilterV2 body; paging in the Pagination header)
 //   lists      POST /api/Series/on-deck, /api/Series/recently-updated-series, /api/Series/recently-added-v2
 //   series     GET  /api/Series/<id>, /api/Series/metadata?seriesId=…, /api/Series/volumes?seriesId=…
-//   chapter    GET  /api/Reader/chapter-info?chapterId=…; images at /api/Reader/image?chapterId=…&page=…&apiKey=…
+//   chapter    GET  /api/Reader/chapter-info?chapterId=…; images at /api/Reader/image?chapterId=…&page=… (&apiKey=…)
 //   progress   POST /api/Reader/progress { volumeId, chapterId, pageNum, seriesId, libraryId },
 //              POST /api/Reader/mark-multiple-read and mark-multiple-unread { seriesId, chapterIds }
 //
 // A series is a work and each Kavita chapter (or a volume with no chapters of its own, or a
 // special) is a chapter. The API key is traded for a token, kept until the server refuses
-// it. Covers get the key from the manifest's imageQuery, which the app adds when it loads
-// them, so the key isn't saved in any cover link.
+// it. Covers and pages get the key from the manifest's imageQuery, which the app adds as it
+// loads or downloads them, so the key isn't in any link the app saves.
 //
 // The address and key come from the app's server settings: host.settings.get("url") (with
 // its scheme and no trailing slash) and host.settings.get("apiKey").
@@ -388,10 +388,10 @@ globalThis.source = {
       // EPUB chapters have no page images: Kavita's own reader opens them.
       return { type: "link", url: `${base()}/library/${chapter.libraryID}/series/${chapter.seriesID ?? workID}/book/${chapterID}` };
     }
-    const key = apiKey();
+    // No key here: the app adds apiKey to each page from the manifest's imageQuery.
     const pages = [];
     for (let page = 0; page < (chapter.pages ?? 0); page++) {
-      pages.push(`${base()}/api/Reader/image?` + query({ chapterId: chapterID, page, apiKey: key, extractPdf: true }));
+      pages.push(`${base()}/api/Reader/image?` + query({ chapterId: chapterID, page, extractPdf: true }));
     }
     return { type: "images", pages };
   },

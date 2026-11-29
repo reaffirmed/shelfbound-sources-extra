@@ -9,7 +9,8 @@
 //
 // A series is a work and each of its books (a volume or a chapter) is a chapter. Every
 // request carries the person's API key in X-API-Key (Komga 1.20 and later). The app adds
-// the same header to covers, from the manifest's imageHeaders, so the key isn't in any link.
+// the same header to covers and pages as it loads or downloads them, from the manifest's
+// imageHeaders, so the key isn't in any link the app saves.
 //
 // The address and key come from the app's server settings: host.settings.get("url") (with
 // its scheme and no trailing slash) and host.settings.get("apiKey").
@@ -254,13 +255,10 @@ globalThis.source = {
     // EPUB books have no page images: Komga's own reader opens them.
     if (profile === "EPUB") return { type: "link", url: `${base()}/book/${id}` };
     const pages = (await api(`/api/v1/books/${id}/pages`)) ?? [];
-    const key = apiKey();
+    // No key here: the app adds it to each page from the manifest's imageHeaders.
     return {
       type: "images",
-      pages: pages.map((p) => ({
-        url: `${base()}/api/v1/books/${id}/pages/${p.number}` + (DRAWABLE.includes(String(p.mediaType).toLowerCase()) ? "" : "?convert=png"),
-        headers: { "X-API-Key": key },
-      })),
+      pages: pages.map((p) => `${base()}/api/v1/books/${id}/pages/${p.number}` + (DRAWABLE.includes(String(p.mediaType).toLowerCase()) ? "" : "?convert=png")),
     };
   },
 

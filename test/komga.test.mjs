@@ -123,7 +123,7 @@ test("chapters carry the server's reading progress, counted from 0", async () =>
   assert.equal(chapters[2].number, 2.5);
 });
 
-test("pages send the key, and formats iOS can't draw come as PNG", async () => {
+test("page links carry no key, and formats iOS can't draw come as PNG", async () => {
   const fetchImpl = fakeFetch([
     [/\/books\?/, await fixture("books.json")],
     [/\/api\/v1\/books\/B1\/pages$/, await fixture("pages.json")],
@@ -132,12 +132,13 @@ test("pages send the key, and formats iOS can't draw come as PNG", async () => {
   await call("getChapters", "0A1B2C3D4E5F6");
   const content = await call("getChapterContent", "0A1B2C3D4E5F6", "B1");
   assert.equal(content.type, "images");
-  assert.deepEqual(content.pages.map((p) => p.url), [
+  // Plain links: the app adds X-API-Key from the manifest's imageHeaders.
+  assert.deepEqual(content.pages, [
     "http://nas.local:25600/api/v1/books/B1/pages/1",
     "http://nas.local:25600/api/v1/books/B1/pages/2",
     "http://nas.local:25600/api/v1/books/B1/pages/3?convert=png",
   ]);
-  assert.equal(content.pages[0].headers["X-API-Key"], "k-123");
+  assert.ok(!JSON.stringify(content).includes("k-123"));
   // The chapter list said what kind of book it is: no extra request.
   assert.equal(fetchImpl.calls.length, 2);
 });
